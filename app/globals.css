@@ -1,26 +1,205 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fffcfb;
+  --foreground: #1f2335;
+  --border-soft: rgba(83, 95, 153, 0.16);
+  --font-body: var(--font-manrope);
+  --font-display: var(--font-sora);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 14%, rgba(160, 138, 255, 0.28), transparent 22%),
+    radial-gradient(circle at 84% 58%, rgba(90, 220, 255, 0.24), transparent 23%),
+    radial-gradient(circle at 20% 80%, rgba(161, 215, 255, 0.18), transparent 18%),
+    linear-gradient(135deg, #fffcfb 0%, #faf6ff 42%, #f1fbff 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(113, 122, 178, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(113, 122, 178, 0.04) 1px, transparent 1px);
+  background-size: 140px 140px;
+  mask-image: radial-gradient(circle at center, black 18%, transparent 72%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(143, 92, 246, 0.22);
+  color: var(--foreground);
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.7) 100%);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 24px 80px rgba(66, 77, 130, 0.12);
+  backdrop-filter: blur(22px);
+}
+
+.section-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 18px 60px rgba(70, 81, 136, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.partner-badge {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(72, 86, 149, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 12px 36px rgba(64, 72, 110, 0.06);
+}
+
+.brand-marquee-shell {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+.brand-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  will-change: transform;
+}
+
+.brand-marquee-track-left {
+  animation: brand-marquee-left 28s linear infinite;
+}
+
+.brand-marquee-track-right {
+  animation: brand-marquee-right 28s linear infinite;
+}
+
+.brand-marquee-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.brand-logo-tile {
+  display: inline-flex;
+  min-width: 11rem;
+  align-items: center;
+  gap: 0.8rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.9rem 1rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.brand-logo-mark {
+  display: inline-flex;
+  height: 2.65rem;
+  width: 2.65rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(135, 111, 230, 0.26));
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #f7f5ff;
+}
+
+.brand-logo-name {
+  white-space: nowrap;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.97rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(102, 116, 190, 0.16);
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.55rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #5b6689;
+  backdrop-filter: blur(12px);
+}
+
+.float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+.float-delay {
+  animation: float-slow 11s ease-in-out infinite -2.5s;
+}
+
+.pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes brand-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+
+@keyframes brand-marquee-right {
+  from {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+  to {
+    transform: translateX(0);
+  }
 }
