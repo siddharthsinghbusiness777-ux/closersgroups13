@@ -16,6 +16,10 @@ export const metadata: Metadata = {
   title: "ClosersGroups | Performance Marketing for High-Growth Brands",
   description:
     "ClosersGroups builds performance marketing systems that improve acquisition efficiency, creative testing, and landing page conversion.",
+  icons: {
+    icon: "/logo.jpg",
+    apple: "/logo.jpg",
+  },
 };
 
 export default function RootLayout({

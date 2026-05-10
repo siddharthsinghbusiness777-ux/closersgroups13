@@ -406,6 +406,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* BRANDS SECTION — hidden, uncomment to activate
       <section className="mx-auto mt-6 w-full max-w-6xl rounded-[2rem] border border-[#241a3b]/60 bg-[radial-gradient(circle_at_top,rgba(54,43,102,0.9)_0%,rgba(23,17,40,0.98)_44%,rgba(12,9,23,1)_100%)] px-3 py-5 text-white shadow-[0_24px_80px_rgba(20,12,42,0.26)] sm:px-6 sm:py-8">
         <div className="mx-auto flex max-w-5xl flex-col gap-6">
           <div className="text-center">
@@ -423,6 +424,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      */}
 
       <section className="mx-auto mt-6 w-full max-w-6xl">
         <div className="section-card relative overflow-hidden rounded-[2.15rem] px-4 py-6 sm:px-8 sm:py-10 lg:px-10">
